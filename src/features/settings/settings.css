@@ -1,0 +1,224 @@
+/* Page layout */
+.settings-page {
+  width: 100%;
+  max-width: 60rem;
+  min-width: 0;
+  margin-inline: auto;
+}
+
+/* Settings panel */
+.settings-panel {
+  min-width: 0;
+  margin-top: var(--space-6);
+  padding: var(--space-6);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.settings-panel-heading {
+  padding-bottom: var(--space-5);
+  margin-bottom: var(--space-6);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.settings-panel-heading h2 {
+  margin-bottom: var(--space-2);
+  font-size: var(--text-lg);
+  overflow-wrap: anywhere;
+}
+
+.settings-panel-heading p,
+.settings-help {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  overflow-wrap: anywhere;
+}
+
+/* Saved business profile */
+.settings-profile-summary {
+  min-width: 0;
+  margin-bottom: var(--space-6);
+  padding: var(--space-4);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-background);
+}
+
+.settings-profile-summary h3 {
+  margin-bottom: var(--space-4);
+  font-size: var(--text-base);
+  overflow-wrap: anywhere;
+}
+
+.settings-profile-summary dl {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+  margin: 0;
+}
+
+.settings-profile-summary dl > div {
+  min-width: 0;
+}
+
+.settings-profile-summary dt {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.settings-profile-summary dd {
+  margin: 4px 0 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Business profile form */
+.business-profile-form {
+  min-width: 0;
+}
+
+.business-profile-form fieldset {
+  display: grid;
+  gap: var(--space-5);
+
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.settings-field {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.settings-field label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.settings-field label span {
+  color: var(--color-text-muted);
+  font-weight: 400;
+}
+
+.settings-field input,
+.settings-field textarea {
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-text);
+
+  font: inherit;
+}
+
+.settings-field textarea {
+  resize: vertical;
+}
+
+.settings-field input[readonly] {
+  background: var(--color-background);
+  color: var(--color-text-muted);
+}
+
+.settings-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.business-profile-form input:disabled,
+.business-profile-form textarea:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+/* Save and discard actions */
+.settings-form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+
+  min-width: 0;
+  margin-top: var(--space-6);
+}
+
+.settings-form-actions > .button {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+/* Feedback messages */
+.settings-error,
+.settings-success {
+  margin-top: var(--space-4);
+  padding: var(--space-3) var(--space-4);
+
+  border-radius: var(--radius-md);
+  overflow-wrap: anywhere;
+}
+
+.settings-error {
+  background: var(--color-danger-soft);
+  color: var(--color-danger);
+}
+
+.settings-success {
+  background: var(--color-success-soft);
+  color: var(--color-success);
+}
+
+/* Phones */
+@media (max-width: 600px) {
+  .settings-panel {
+    padding: var(--space-4);
+  }
+
+  .settings-form-row {
+    grid-template-columns: 1fr;
+  }
+
+  .settings-field input,
+  .settings-field textarea {
+    font-size: 1rem;
+  }
+}
+
+/* Small phones */
+@media (max-width: 400px) {
+  .settings-form-actions {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-2);
+  }
+
+  .settings-form-actions > .button {
+    width: 100%;
+    min-height: 44px;
+  }
+}
+
+/* Very narrow phones */
+@media (max-width: 360px) {
+  .settings-panel,
+  .settings-profile-summary {
+    padding: var(--space-3);
+  }
+}

@@ -1,0 +1,219 @@
+/* Page layout */
+.overview-page {
+  width: 100%;
+  max-width: var(--content-max-width);
+  min-width: 0;
+  margin-inline: auto;
+}
+
+/* Summary cards */
+.dashboard-summary {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-4);
+  min-width: 0;
+  margin-bottom: var(--space-6);
+}
+
+.summary-card {
+  min-width: 0;
+  padding: var(--space-5);
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.summary-card-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.summary-card-heading > p {
+  min-width: 0;
+
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.summary-card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  width: 36px;
+  height: 36px;
+
+  border-radius: var(--radius-md);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.summary-card-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.summary-card-value {
+  margin-top: var(--space-4);
+
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+
+  overflow-wrap: anywhere;
+}
+
+.summary-card-description {
+  margin-top: var(--space-2);
+
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  overflow-wrap: anywhere;
+}
+
+/* Dashboard panels */
+.dashboard-sections {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: var(--space-6);
+  min-width: 0;
+}
+
+.dashboard-panel {
+  min-width: 0;
+  overflow: hidden;
+
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.dashboard-panel-heading {
+  min-width: 0;
+  padding: var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.dashboard-panel-heading h2 {
+  font-size: var(--text-lg);
+  overflow-wrap: anywhere;
+}
+
+.dashboard-panel-heading p {
+  margin-top: var(--space-1);
+
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  overflow-wrap: anywhere;
+}
+
+/* Tables */
+.dashboard-table-wrapper {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+}
+
+.dashboard-table {
+  width: 100%;
+  min-width: 520px;
+
+  border-collapse: collapse;
+  text-align: left;
+  font-size: var(--text-sm);
+}
+
+.dashboard-table th,
+.dashboard-table td {
+  padding: 16px;
+  border-bottom: 1px solid var(--color-border);
+  vertical-align: middle;
+}
+
+.dashboard-table thead {
+  background: var(--color-background);
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+}
+
+.dashboard-table tbody th {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-table tbody td {
+  color: var(--color-text-muted);
+  overflow-wrap: anywhere;
+}
+
+.dashboard-table tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.dashboard-money {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Tablets and smaller desktop windows */
+@media (max-width: 1200px) {
+  .dashboard-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dashboard-sections {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Make room when the desktop sidebar is open. */
+@media (min-width: 1201px) and (max-width: 1440px) {
+  .main-layout--sidebar-open .dashboard-summary {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .main-layout--sidebar-open .dashboard-sections {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Phones */
+@media (max-width: 600px) {
+  .dashboard-summary {
+    gap: var(--space-3);
+    margin-bottom: var(--space-5);
+  }
+
+  .summary-card,
+  .dashboard-panel-heading {
+    padding: var(--space-4);
+  }
+
+  .dashboard-sections {
+    gap: var(--space-4);
+  }
+
+  .dashboard-table th,
+  .dashboard-table td {
+    padding: 12px 14px;
+  }
+}
+
+/* Small phones */
+@media (max-width: 480px) {
+  .dashboard-summary {
+    grid-template-columns: 1fr;
+  }
+}
