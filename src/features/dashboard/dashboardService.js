@@ -1,4 +1,4 @@
-import { supabase } from "../../lib/supabase";
+import { supabase } from "../../lib/Supabase.js";
 
 // Read every matching row rather than assuming the API returns them all.
 async function getAllRows(buildQuery) {

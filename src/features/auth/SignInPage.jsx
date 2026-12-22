@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { signIn } from "./authService";
-import { supabase } from "../../lib/supabase";
+import { supabase } from "../../lib/Supabase.js";
 import Button from "../../components/ui/Button";
 import "./auth.css";
 

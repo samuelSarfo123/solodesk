@@ -1,4 +1,4 @@
-import { supabase } from "../../lib/supabase";
+import { supabase } from "../../lib/Supabase.js";
 import { validateDraft } from "./invoicesUtils";
 async function requireUser() {
   const {
